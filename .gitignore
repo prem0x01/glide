@@ -1,0 +1,13 @@
+.gradle/
+build/
+local.properties
+models/
+*.apk
+
+# Large binaries: fetched by scripts/fetch-models.sh instead of stored in git
+*.onnx
+*.ort
+*.aar
+.idea/
+*.iml
+.DS_Store
