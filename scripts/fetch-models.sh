@@ -13,7 +13,12 @@ ASSETS=app/src/main/assets
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$ASSETS/kws" "$ASSETS/asr" "$ASSETS/moon" app/libs
 
-fetch() { echo "downloading $2 ..."; curl -fL --progress-bar "$1/$2" -o "$tmp/$2"; }
+# Gives up on a stalled connection after 60 s and retries (resuming) instead of hanging forever.
+fetch() {
+  echo "downloading $2 ..."
+  curl -fL --progress-bar --connect-timeout 20 --speed-limit 20000 --speed-time 60 \
+       --retry 8 --retry-delay 3 --retry-all-errors -C - "$1/$2" -o "$tmp/$2"
+}
 unpack() { tar -xjf "$tmp/$1.tar.bz2" -C "$tmp"; }
 
 # Wake word ("Jarvis") detector
